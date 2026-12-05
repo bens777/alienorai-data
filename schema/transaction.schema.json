@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Transaction",
+  "description": "One line of data/transactions/YYYY.jsonl. Files are append-only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "date", "recorded_at", "type", "category", "verification"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^TX-[0-9]{4}-[0-9]{4,}$", "description": "Public identifier. The year matches the file and the date." },
+    "date": { "type": "string", "format": "date", "description": "Value date, Europe/Berlin calendar day." },
+    "recorded_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "UTC time the entry was recorded." },
+    "type": { "enum": ["revenue", "expense", "refund", "reversal"], "description": "revenue: cash received. expense: cash paid. refund: cash returned to a customer. reversal: cancels the entry named in refers_to." },
+    "amount_cents": { "type": "integer", "minimum": 1, "description": "Positive amount in euro cents. Absent on reversals." },
+    "currency": { "const": "EUR" },
+    "category": { "enum": ["services", "subscriptions", "product_sales", "affiliate", "other_revenue", "infrastructure", "ai_services", "domain", "advertising", "software_tools", "payment_fees", "contractors", "other_expense", "correction"] },
+    "budget_scope": { "enum": ["challenge_budget", "preexisting"], "description": "Expenses only. challenge_budget counts toward a challenge spending cap. preexisting is a running cost that existed before the challenge." },
+    "verification": { "enum": ["self_reported", "independently_verified"] },
+    "refers_to": { "type": "string", "pattern": "^TX-[0-9]{4}-[0-9]{4,}$", "description": "Required on refunds and reversals: the id of the original entry." }
+  }
+}

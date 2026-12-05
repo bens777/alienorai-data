@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "currency": "EUR",
+  "timezone": "Europe/Berlin",
+  "first_year": 2026,
+  "updated_at": null,
+  "challenges": [
+    {
+      "id": "CH-001",
+      "title": "€10,000 collected in 90 days on a €100 budget",
+      "start_date": null,
+      "duration_days": 90,
+      "revenue_target_cents": 1000000,
+      "budget_cap_cents": 10000
+    }
+  ]
+}

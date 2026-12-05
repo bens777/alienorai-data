@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Journal entry",
+  "description": "One line of data/journal/YYYY.jsonl. Non-sensitive public summaries only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "date", "kind", "title", "summary"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^J-[0-9]{4}-[0-9]{4,}$" },
+    "date": { "type": "string", "format": "date" },
+    "kind": { "enum": ["mission", "decision", "incident"] },
+    "title": { "type": "string", "minLength": 3, "maxLength": 90 },
+    "summary": { "type": "string", "minLength": 10, "maxLength": 400 },
+    "status": { "enum": ["open", "in_progress", "done", "cancelled", "resolved"] }
+  }
+}

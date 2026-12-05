@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Meta",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "currency", "timezone", "first_year", "updated_at", "challenges"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "currency": { "const": "EUR" },
+    "timezone": { "const": "Europe/Berlin" },
+    "first_year": { "type": "integer" },
+    "updated_at": { "type": ["string", "null"], "description": "UTC time of the last data publication." },
+    "challenges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "start_date", "duration_days", "revenue_target_cents", "budget_cap_cents"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^CH-[0-9]{3}$" },
+          "title": { "type": "string", "maxLength": 90 },
+          "start_date": { "type": ["string", "null"], "format": "date", "description": "null until the challenge starts. Never changed once set." },
+          "duration_days": { "type": "integer", "minimum": 1 },
+          "revenue_target_cents": { "type": "integer", "minimum": 1 },
+          "budget_cap_cents": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}
